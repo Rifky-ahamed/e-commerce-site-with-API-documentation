@@ -1,0 +1,40 @@
+// backup of eslint.config.mjs
+// @ts-check
+import { dirname } from "path";
+import { fileURLToPath } from "url";
+import { FlatCompat } from "@eslint/eslintrc";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+const compat = new FlatCompat({
+  baseDirectory: __dirname,
+});
+
+const eslintConfig = [
+  // Use FlatCompat to convert legacy (shareable) configs into the flat format
+  ...compat.config({
+    extends: ["next/core-web-vitals", "next/typescript", "prettier"],
+  }),
+  {
+    // Put rules here so they override any rules disabled by `prettier` extend
+    ignores: [
+      "node_modules/**",
+      ".next/**",
+      "out/**",
+      "build/**",
+      "next-env.d.ts",
+    ],
+    rules: {
+      // enforce semicolons explicitly
+      semi: ["error", "always"],
+      // prefer explicit console handling
+      "no-console": ["warn", { allow: ["warn", "error"] }],
+      // let TypeScript/ESLint handle quotes rules
+      quotes: "off",
+      "@typescript-eslint/quotes": "off",
+    },
+  },
+];
+
+export default eslintConfig;
